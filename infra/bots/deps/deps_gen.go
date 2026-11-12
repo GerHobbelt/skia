@@ -29,12 +29,12 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chromium.googlesource.com/angle/angle": {
 		Id:      "chromium.googlesource.com/angle/angle",
-		Version: "615aa21abb10399ba44e9b8df1b9e33b952d9db6",
+		Version: "3fb9dbcf77f2855365c13b5ed66412c273213567",
 		Path:    "third_party/externals/angle2",
 	},
 	"chromium.googlesource.com/chromium/agents": {
 		Id:      "chromium.googlesource.com/chromium/agents",
-		Version: "ab8b2323432bca46b3d00e14187e9ddb43682fae",
+		Version: "cb9a677477902a5d11da4de9bfcb32be70e7d8ac",
 		Path:    "_agents/chromium-shared",
 	},
 	"chromium.googlesource.com/chromium/deps/icu": {
@@ -59,7 +59,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chromium.googlesource.com/chromium/src/third_party/abseil-cpp": {
 		Id:      "chromium.googlesource.com/chromium/src/third_party/abseil-cpp",
-		Version: "34ede0d51ae535e13886d04e7bbb557fe34acdd5",
+		Version: "cc7c44411318a2e499e69ebd778cd22d82bd2860",
 		Path:    "third_party/externals/abseil-cpp",
 	},
 	"chromium.googlesource.com/chromium/src/third_party/freetype2": {
@@ -154,7 +154,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chromium.googlesource.com/vulkan-deps": {
 		Id:      "chromium.googlesource.com/vulkan-deps",
-		Version: "8825cf5dade320528b8d41c6981a187bbf23c595",
+		Version: "660bf91094b915981a3748b26ba096db48c6459c",
 		Path:    "third_party/externals/vulkan-deps",
 	},
 	"chromium.googlesource.com/webm/libwebp": {
@@ -164,7 +164,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"dawn.googlesource.com/dawn": {
 		Id:      "dawn.googlesource.com/dawn",
-		Version: "37f80f91a029d37019995d4bfa9141fa73fe1cc6",
+		Version: "f3ec6002a07eea08051714591a9d3741258331fc",
 		Path:    "third_party/externals/dawn",
 	},
 	"infra/3pp/tools/ninja": {
