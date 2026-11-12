@@ -1,4 +1,4 @@
-FROM gcr.io/skia-public/debugger-app-base@sha256:51db08072579415f922716b1eb228f060cbe841711d64f23c5ee42ee3f8b4d73
+FROM gcr.io/skia-public/debugger-app-base@sha256:c9d2193a29a15308e07a61320cf817005ff063e68dcaf03384a6c653bb916801
 
 COPY canvaskit.js /usr/local/share/debugger-app/canvaskit.js
 COPY canvaskit.wasm /usr/local/share/debugger-app/canvaskit.wasm
