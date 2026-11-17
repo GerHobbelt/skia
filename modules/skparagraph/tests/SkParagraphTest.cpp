@@ -11806,6 +11806,127 @@ DEF_TEST(SkParagraph_JustificationHitTest, reporter) {
     }
 }
 
+// Lays out the text in one style, or in two styles if the second text is given
+static std::unique_ptr<Paragraph> layoutJustified(sk_sp<ResourceFontCollection> fontCollection,
+                                                  const char* family,
+                                                  SkScalar fontSize,
+                                                  TextDirection direction,
+                                                  SkScalar width,
+                                                  const char* text,
+                                                  const char* secondText = nullptr) {
+    ParagraphStyle paragraph_style;
+    paragraph_style.turnHintingOff();
+    paragraph_style.setApplyRoundingHack(false);
+    paragraph_style.setTextAlign(TextAlign::kJustify);
+    paragraph_style.setTextDirection(direction);
+    ParagraphBuilderImpl builder(paragraph_style, fontCollection, get_unicode());
+    TextStyle text_style;
+    text_style.setFontFamilies({SkString(family), SkString("Roboto")});
+    text_style.setFontSize(fontSize);
+    text_style.setColor(SK_ColorBLACK);
+    builder.pushStyle(text_style);
+    builder.addText(text);
+    if (secondText != nullptr) {
+        text_style.setFontSize(fontSize * 1.5f);
+        builder.pushStyle(text_style);
+        builder.addText(secondText);
+        builder.pop();
+    }
+    builder.pop();
+    auto paragraph = builder.Build();
+    paragraph->layout(width);
+    return paragraph;
+}
+
+// A hit inside the box of a code unit lands on that code unit: near the start of the box (in the
+// direction of its text) it returns the code unit downstream, near the end the next one upstream
+static void checkHitsInsideBoxes(skiatest::Reporter* reporter, Paragraph* paragraph) {
+    auto impl = static_cast<ParagraphImpl*>(paragraph);
+    impl->ensureUTF16Mapping();
+    auto length = SkToS32(impl->getUTF16Index(impl->text().size()));
+    for (int32_t i = 0; i < length; ++i) {
+        auto boxes = paragraph->getRectsForRange(
+                i, i + 1, RectHeightStyle::kTight, RectWidthStyle::kTight);
+        for (auto& box : boxes) {
+            if (box.rect.width() < 1) {
+                continue;
+            }
+            SkScalar y = box.rect.centerY();
+            SkScalar quarter = box.rect.width() / 4;
+            auto left = paragraph->getGlyphPositionAtCoordinate(box.rect.fLeft + quarter, y);
+            auto right = paragraph->getGlyphPositionAtCoordinate(box.rect.fRight - quarter, y);
+            bool ltr = box.direction == TextDirection::kLtr;
+            auto start = ltr ? left : right;
+            auto end = ltr ? right : left;
+            REPORTER_ASSERT(reporter,
+                            start.position == i && start.affinity == Affinity::kDownstream,
+                            "box of %d [%g, %g): start hit %d %s",
+                            i,
+                            box.rect.fLeft,
+                            box.rect.fRight,
+                            start.position,
+                            start.affinity == Affinity::kUpstream ? "upstream" : "downstream");
+            REPORTER_ASSERT(reporter,
+                            end.position == i + 1 && end.affinity == Affinity::kUpstream,
+                            "box of %d [%g, %g): end hit %d %s",
+                            i,
+                            box.rect.fLeft,
+                            box.rect.fRight,
+                            end.position,
+                            end.affinity == Affinity::kUpstream ? "upstream" : "downstream");
+        }
+    }
+}
+
+// The text from https://github.com/flutter/flutter/issues/155062, where the box of the last
+// ideograph on a line ends at the line width
+UNIX_ONLY_TEST(SkParagraph_JustifiedIdeographicHitsInsideBoxes, reporter) {
+    sk_sp<ResourceFontCollection> fontCollection = sk_make_sp<ResourceFontCollection>(true);
+    SKIP_IF_FONTS_NOT_FOUND(reporter, fontCollection)
+    auto paragraph = layoutJustified(
+            fontCollection,
+            "Source Han Serif CN",
+            15,
+            TextDirection::kLtr,
+            300,
+            "等一下我先下去，你跟在我后面，二伢子你带个土耗子殿后，三伢子你就别下去了，"
+            "四个人都下去，想退都来不及退，你就拉着土耗子的尾巴，我们在里面一吆喝你就把东西拉出来。”");
+    REPORTER_ASSERT(reporter, paragraph->lineNumber() > 1);
+    checkHitsInsideBoxes(reporter, paragraph.get());
+}
+
+// The trailing space of each justified line, and a space where the style changes
+UNIX_ONLY_TEST(SkParagraph_JustifiedSpacesHitsInsideBoxes, reporter) {
+    sk_sp<ResourceFontCollection> fontCollection = sk_make_sp<ResourceFontCollection>(true);
+    SKIP_IF_FONTS_NOT_FOUND(reporter, fontCollection)
+    auto paragraph = layoutJustified(fontCollection,
+                                     "Roboto",
+                                     15,
+                                     TextDirection::kLtr,
+                                     300,
+                                     "The quick brown fox jumps over the lazy dog and ",
+                                     "keeps running across the wide green field until night");
+    REPORTER_ASSERT(reporter, paragraph->lineNumber() > 1);
+    checkHitsInsideBoxes(reporter, paragraph.get());
+}
+
+// Mixed RTL and LTR runs in justified RTL lines
+UNIX_ONLY_TEST(SkParagraph_JustifiedRtlMixedHitsInsideBoxes, reporter) {
+    sk_sp<ResourceFontCollection> fontCollection = sk_make_sp<ResourceFontCollection>(true);
+    SKIP_IF_FONTS_NOT_FOUND(reporter, fontCollection)
+    for (SkScalar width : {110.0f, 140.0f, 180.0f, 300.0f}) {
+        auto paragraph =
+                layoutJustified(fontCollection,
+                                "Noto Naskh Arabic",
+                                15,
+                                TextDirection::kRtl,
+                                width,
+                                "Hello world دار ورد زاد and more english words دور رواد here ok");
+        REPORTER_ASSERT(reporter, paragraph->lineNumber() > 1);
+        checkHitsInsideBoxes(reporter, paragraph.get());
+    }
+}
+
 // Ensure BiDi control characters and dropped glyphs do not leave gaps in code unit cluster mapping
 DEF_TEST(SkParagraph_BidiControlGaps, reporter) {
     auto fontCollection = sk_make_sp<FontCollection>();
@@ -12015,6 +12136,55 @@ DEF_TEST(SkParagraph_BidiIsolateStyledBlockNoSpaceFont, reporter) {
 }
 
 namespace {
+// A font manager that only implements matchFamilyStyle (not matchFamily) to
+// verify that FontCollection resolves families through the style API.
+class StyleOnlyFontMgr : public TypefaceFontProvider {
+public:
+    explicit StyleOnlyFontMgr(sk_sp<SkTypeface> typeface) : fTypeface(std::move(typeface)) {}
+
+    int matchFamilyCalls() const { return fMatchFamilyCalls; }
+    int matchFamilyStyleCalls() const { return fMatchFamilyStyleCalls; }
+
+private:
+    sk_sp<SkFontStyleSet> onMatchFamily(const char[]) const override {
+        ++fMatchFamilyCalls;
+        return nullptr;
+    }
+
+    sk_sp<SkTypeface> onMatchFamilyStyle(const char familyName[],
+                                         const SkFontStyle&) const override {
+        ++fMatchFamilyStyleCalls;
+        return familyName && strcmp(familyName, "StyleOnly") == 0 ? fTypeface : nullptr;
+    }
+
+    sk_sp<SkTypeface> fTypeface;
+    mutable int fMatchFamilyCalls = 0;
+    mutable int fMatchFamilyStyleCalls = 0;
+};
+}  // namespace
+
+DEF_TEST(SkParagraph_FindTypefacesUsesMatchFamilyStyle, reporter) {
+    auto typeface =
+            ToolUtils::TestFontMgr()->makeFromStream(GetResourceAsStream("fonts/abc/abc.ttf"), {});
+    if (!typeface) {
+        return;
+    }
+
+    sk_sp<SkTypeface> expected = typeface;
+    auto manager = sk_make_sp<StyleOnlyFontMgr>(std::move(typeface));
+    auto collection = sk_make_sp<FontCollection>();
+    collection->setDefaultFontManager(manager);
+
+    auto faces = collection->findTypefaces({SkString("StyleOnly")}, SkFontStyle());
+    REPORTER_ASSERT(reporter, faces.size() == 1);
+    if (faces.size() == 1) {
+        REPORTER_ASSERT(reporter, faces[0] == expected);
+    }
+    REPORTER_ASSERT(reporter, manager->matchFamilyStyleCalls() == 1);
+    REPORTER_ASSERT(reporter, manager->matchFamilyCalls() == 0);
+}
+
+namespace {
 // Counts fallback requests and finds no fallback typeface
 class CountingFallbackFontMgr : public TypefaceFontProvider {
 public:
@@ -12106,6 +12276,8 @@ public:
     explicit CountingFontMgr(sk_sp<SkFontMgr> fontMgr) : fFontMgr(std::move(fontMgr)) {}
     mutable int fCharacterMatches = 0;
     mutable int fFamilyStyleMatches = 0;
+    // Counted apart from fFamilyStyleMatches because matchTypeface also calls matchFamilyStyle
+    mutable int fEmojiFamilyMatches = 0;
 
 protected:
     int onCountFamilies() const override { return fFontMgr->countFamilies(); }
@@ -12121,6 +12293,9 @@ protected:
     sk_sp<SkTypeface> onMatchFamilyStyle(const char familyName[],
                                          const SkFontStyle& style) const override {
         ++fFamilyStyleMatches;
+        if (familyName && std::strcmp(familyName, "Apple Color Emoji") == 0) {
+            ++fEmojiFamilyMatches;
+        }
         return fFontMgr->matchFamilyStyle(familyName, style);
     }
     sk_sp<SkTypeface> onMatchFamilyStyleCharacter(const char familyName[],
@@ -12192,7 +12367,7 @@ DEF_TEST(SkParagraph_FallbackCacheAcrossParagraphs, reporter) {
 
     // Distinct emoji codepoints must not re-query family-based Apple Color Emoji fallback
     layoutWith(fontCollection, "e 一 ❯ \U0001F602");
-    REPORTER_ASSERT(reporter, otherFontMgr->fFamilyStyleMatches <= 1);
+    REPORTER_ASSERT(reporter, otherFontMgr->fEmojiFamilyMatches <= 1);
 
     // Emoji fallback must work when only a non-default font manager is configured
     auto testFontMgr = sk_make_sp<CountingFontMgr>(ToolUtils::TestFontMgr());
