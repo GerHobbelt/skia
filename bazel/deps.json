@@ -9,7 +9,7 @@
     },
     {
       "build_file": "//bazel/external/dawn:BUILD.bazel",
-      "commit": "095e430d29d7dc15e8b8f738773590b3c4fac33c",
+      "commit": "8f774940de6fece6571c74346e82f973620ad2ac",
       "name": "dawn",
       "remote": "https://dawn.googlesource.com/dawn.git"
     },
@@ -179,7 +179,7 @@
       "remote": "https://skia.googlesource.com/external/github.com/KhronosGroup/SPIRV-Headers.git"
     },
     {
-      "commit": "326b40880bd4a4e60b1b6b9cf31560b2f040de81",
+      "commit": "8903ea3e94370b9341cfe7c95a8274b3ae783b1b",
       "name": "spirv_tools",
       "remote": "https://skia.googlesource.com/external/github.com/KhronosGroup/SPIRV-Tools.git"
     },
@@ -191,19 +191,19 @@
     },
     {
       "build_file": "//bazel/external/vulkan_headers:BUILD.bazel",
-      "commit": "b26454f3ccd67e704117a39295fa13935fd3804c",
+      "commit": "d277a0a3cda9c682708c93279f0c72cd6b0ae3f3",
       "name": "vulkan_headers",
       "remote": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Headers"
     },
     {
       "build_file": "//bazel/external/vulkan_tools:BUILD.bazel",
-      "commit": "1d3fbab1ff5abce9f3eb9f3e7fcf66f455ae4475",
+      "commit": "8162e26e3eee803f586851ddfdd86647a8d1c7d5",
       "name": "vulkan_tools",
       "remote": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools"
     },
     {
       "build_file": "//bazel/external/vulkan_utility_libraries:BUILD.bazel",
-      "commit": "1b1e6773b3e00269a67d2d83d9268513d8cc9e1c",
+      "commit": "9f11befc94670d692521529fad93429655dd4083",
       "name": "vulkan_utility_libraries",
       "remote": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Utility-Libraries"
     },
@@ -227,7 +227,7 @@
       "remote": "https://skia.googlesource.com/external/github.com/google/brotli.git"
     },
     {
-      "commit": "728ff0c29db223cb9a4394e8f113c01fdbb52805",
+      "commit": "fd9aa96c94f60aa86933ba121e4f7f009dcdf509",
       "name": "abseil_cpp",
       "patch_cmds": [
         "find . -name BUILD.bazel -type f -exec sed -i.bak -e '/do_not_use_for_gloop_visibility_only/d' {} +",
