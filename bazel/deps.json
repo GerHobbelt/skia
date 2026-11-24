@@ -9,7 +9,7 @@
     },
     {
       "build_file": "//bazel/external/dawn:BUILD.bazel",
-      "commit": "476cd38f35d5f4d370d45c0d3cc82662eb666dc1",
+      "commit": "095e430d29d7dc15e8b8f738773590b3c4fac33c",
       "name": "dawn",
       "remote": "https://dawn.googlesource.com/dawn.git"
     },
@@ -179,7 +179,7 @@
       "remote": "https://skia.googlesource.com/external/github.com/KhronosGroup/SPIRV-Headers.git"
     },
     {
-      "commit": "727277f679857e5a680cf559586268b2df35c48d",
+      "commit": "326b40880bd4a4e60b1b6b9cf31560b2f040de81",
       "name": "spirv_tools",
       "remote": "https://skia.googlesource.com/external/github.com/KhronosGroup/SPIRV-Tools.git"
     },
@@ -227,7 +227,7 @@
       "remote": "https://skia.googlesource.com/external/github.com/google/brotli.git"
     },
     {
-      "commit": "ecb00cc74a6251b273c78789f947d3eb280dd093",
+      "commit": "728ff0c29db223cb9a4394e8f113c01fdbb52805",
       "name": "abseil_cpp",
       "patch_cmds": [
         "find . -name BUILD.bazel -type f -exec sed -i.bak -e '/do_not_use_for_gloop_visibility_only/d' {} +",
