@@ -29,7 +29,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chromium.googlesource.com/angle/angle": {
 		Id:      "chromium.googlesource.com/angle/angle",
-		Version: "3faf19e9252029b4b27a511c424d9f3538a2c950",
+		Version: "c09b3157f28fb48cc8837dcb9ad9fde904832142",
 		Path:    "third_party/externals/angle2",
 	},
 	"chromium.googlesource.com/chromium/agents": {
@@ -164,7 +164,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"dawn.googlesource.com/dawn": {
 		Id:      "dawn.googlesource.com/dawn",
-		Version: "421e5b0ef6ec76ee8f49daa97e760ba8b42852fc",
+		Version: "afdeef949122882257993ac2d154b64095949386",
 		Path:    "third_party/externals/dawn",
 	},
 	"infra/3pp/tools/ninja": {
@@ -174,7 +174,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"skia.googlesource.com/buildbot": {
 		Id:      "skia.googlesource.com/buildbot",
-		Version: "8d0aad8305d8117ce92047849243198235011118",
+		Version: "6ae2c4a0028cf3ab27e21601fc32df681fa67728",
 		Path:    "infra/skia-infra",
 	},
 	"skia.googlesource.com/external/github.com/FRIGN/libgrapheme": {
@@ -249,7 +249,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"skia/tools/sk": {
 		Id:      "skia/tools/sk",
-		Version: "git_revision:8d0aad8305d8117ce92047849243198235011118",
+		Version: "git_revision:6ae2c4a0028cf3ab27e21601fc32df681fa67728",
 		Path:    "bin",
 	},
 	"swiftshader.googlesource.com/SwiftShader": {

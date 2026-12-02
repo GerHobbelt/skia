@@ -175,7 +175,9 @@ func (b *TaskBuilder) dmFlags(internalHardwareLabel string) {
 	sampleCount := 0
 	glPrefix := ""
 	if b.ExtraConfig("SwiftShader") {
+		args = append(args, "--nocpu")
 		if b.ExtraConfig("Graphite") {
+			args = append(args, "--nogpu") // disable non-Graphite tests
 			configs = append(configs, "grvk")
 			// b/441484662
 			skip(ALL, "test", ALL, "BigImage")
@@ -1594,11 +1596,9 @@ func (b *TaskBuilder) dmFlags(internalHardwareLabel string) {
 		match = append(match, "~CopySurface")
 	}
 
-	// Pixel4XL on the tree is still on Android 10 (Q), and the vulkan drivers
-	// crash during this GM. It works correctly on newer versions of Android.
-	// The Pixel3a is also failing on this GM with an invalid return value from
+	// The Pixel3a is failing on this GM with an invalid return value from
 	// vkCreateGraphicPipelines.
-	if b.ExtraConfig("Vulkan") && (b.Model("Pixel4XL") || b.Model("Pixel3a")) {
+	if b.ExtraConfig("Vulkan") && b.Model("Pixel3a") {
 		skip("vk", "gm", ALL, "custommesh_cs_uniforms")
 	}
 
