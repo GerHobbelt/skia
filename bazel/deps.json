@@ -9,7 +9,7 @@
     },
     {
       "build_file": "//bazel/external/dawn:BUILD.bazel",
-      "commit": "7bbd4296c6a0e962b32d5a1427f327054f0ae2b4",
+      "commit": "e271cdfe8433b20d7cfccc6db76a09b2901bed77",
       "name": "dawn",
       "remote": "https://dawn.googlesource.com/dawn.git"
     },
@@ -197,7 +197,7 @@
     },
     {
       "build_file": "//bazel/external/vulkan_tools:BUILD.bazel",
-      "commit": "0b0cd1e63a30f340ca79b9df422025876a7b247f",
+      "commit": "a3993147f06ab989455b8ac1995fd5b5ca134c15",
       "name": "vulkan_tools",
       "remote": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools"
     },

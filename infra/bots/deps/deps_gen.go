@@ -24,12 +24,12 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chrome-internal.googlesource.com/chrome/agents-internal": {
 		Id:      "chrome-internal.googlesource.com/chrome/agents-internal",
-		Version: "5bbf8f7c3b5cbc477770c7a63071a2ca4937b35b",
+		Version: "da6d7444b99f4154aa3506656467c82e023930a6",
 		Path:    "_agents/chromium-internal",
 	},
 	"chromium.googlesource.com/angle/angle": {
 		Id:      "chromium.googlesource.com/angle/angle",
-		Version: "d29bf5f67ad3eca4610cb7a0aee13cb821d4c899",
+		Version: "8f5758574b0749901f88612530884aa50de801fa",
 		Path:    "third_party/externals/angle2",
 	},
 	"chromium.googlesource.com/chromium/agents": {
@@ -99,7 +99,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools": {
 		Id:      "chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools",
-		Version: "0b0cd1e63a30f340ca79b9df422025876a7b247f",
+		Version: "a3993147f06ab989455b8ac1995fd5b5ca134c15",
 		Path:    "third_party/externals/vulkan-tools",
 	},
 	"chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Utility-Libraries": {
@@ -154,7 +154,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"chromium.googlesource.com/vulkan-deps": {
 		Id:      "chromium.googlesource.com/vulkan-deps",
-		Version: "8fb6520e0cabe249744aaf922e65e9094ee65195",
+		Version: "b15ba62401eb1a120157105e66fe33ecaea5ac48",
 		Path:    "third_party/externals/vulkan-deps",
 	},
 	"chromium.googlesource.com/webm/libwebp": {
@@ -164,7 +164,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"dawn.googlesource.com/dawn": {
 		Id:      "dawn.googlesource.com/dawn",
-		Version: "7bbd4296c6a0e962b32d5a1427f327054f0ae2b4",
+		Version: "e271cdfe8433b20d7cfccc6db76a09b2901bed77",
 		Path:    "third_party/externals/dawn",
 	},
 	"infra/3pp/tools/ninja": {
@@ -174,7 +174,7 @@ var deps = deps_parser.DepsEntries{
 	},
 	"skia.googlesource.com/buildbot": {
 		Id:      "skia.googlesource.com/buildbot",
-		Version: "7fa9b1a20c2944d6c3472950cc3b517fc1d60522",
+		Version: "91216734f0231f761e90c251a8882cab6d1c53b0",
 		Path:    "infra/skia-infra",
 	},
 	"skia.googlesource.com/external/github.com/FRIGN/libgrapheme": {
@@ -244,12 +244,12 @@ var deps = deps_parser.DepsEntries{
 	},
 	"skia/tools/bazel_build": {
 		Id:      "skia/tools/bazel_build",
-		Version: "git_revision:fd940e297784a354edcf9cf5adc5b94f9bc30b80",
+		Version: "git_revision:8ce3c4d1884ff8767373d7b115860656382de6d6",
 		Path:    "task_drivers",
 	},
 	"skia/tools/sk": {
 		Id:      "skia/tools/sk",
-		Version: "git_revision:7fa9b1a20c2944d6c3472950cc3b517fc1d60522",
+		Version: "git_revision:91216734f0231f761e90c251a8882cab6d1c53b0",
 		Path:    "bin",
 	},
 	"swiftshader.googlesource.com/SwiftShader": {
